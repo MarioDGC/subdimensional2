@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Subdimensional - Desarrollo de software profesional a medida. Soluciones web y sistemas de gestión empresarial.">
+    <title>Subdimensional | Desarrollo de Software</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-dark: #0a192f;
+            --secondary-dark: #112240;
+            --accent-cyan: #64ffda;
+            --text-light: #8892b0;
+            --text-lighter: #ccd6f6;
+            --bg-light: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--primary-dark) !important;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--accent-cyan) !important;
+        }
+
+        .nav-link {
+            color: var(--text-lighter) !important;
+            margin: 0 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-cyan) !important;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('mano_pantalla_futurista.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 0;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg,
+                rgba(10, 25, 47, 0.55) 0%,
+                rgba(17, 34, 64, 0.60) 50%,
+                rgba(10, 25, 47, 0.65) 100%);
+            z-index: 1;
+        }
+
+        .hero-section .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--text-lighter);
+    margin-bottom: 1rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+.hero-subtitle {
+    font-size: 2rem;
+    color: var(--accent-cyan);
+    margin-bottom: 1.5rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+.hero-description {
+    font-size: 1.1rem;
+    color: #e6f1ff; /* Más claro que var(--text-light) */
+    margin-bottom: 2rem;
+    max-width: 600px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+    font-weight: 500; /* Más peso */
+}
+
+        .btn-primary-custom {
+            background-color: transparent;
+            border: 2px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+            padding: 0.8rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-primary-custom::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-cyan);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .btn-primary-custom:hover {
+            color: var(--primary-dark);
+            border-color: var(--accent-cyan);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(100, 255, 218, 0.3);
+        }
+
+        .btn-primary-custom:hover::before {
+            left: 0;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-cyan);
+        }
+
+        /* Services Cards */
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            height: 100%;
+            transition: all 0.3s ease;
+            border: 1px solid #e0e0e0;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--accent-cyan);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .service-description {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Process Steps */
+        .process-bg {
+            background-color: var(--bg-light);
+        }
+
+        .process-step {
+            position: relative;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(100, 255, 218, 0.3);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .process-step:hover {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 8px 25px rgba(100, 255, 218, 0.2);
+            transform: translateX(5px);
+        }
+
+        .step-number {
+            position: absolute;
+            top: -25px;
+            left: 30px;
+            background: var(--accent-cyan);
+            color: var(--primary-dark);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.8rem;
+            box-shadow: 0 0 20px rgba(100, 255, 218, 0.4);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .step-title {
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 0.8rem;
+            margin-top: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .step-description {
+            color: var(--text-light);
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* Core Values */
+        .value-item {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .value-icon {
+            font-size: 2.5rem;
+            color: var(--accent-cyan);
+            margin-bottom: 1rem;
+        }
+
+        .value-title {
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Portfolio */
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .portfolio-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .portfolio-item:hover .portfolio-image {
+            transform: scale(1.1);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(10, 25, 47, 0.95), transparent);
+            padding: 2rem;
+            transform: translateY(10px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .portfolio-title {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .portfolio-description {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Testimonials */
+        .testimonials-bg {
+            background-color: var(--bg-light);
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            height: 100%;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-right: 1rem;
+            background: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .author-name {
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .author-position {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* Contact Form */
+        .contact-section {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-dark) 100%);
+        }
+
+        .contact-section .section-title,
+        .contact-section p {
+            color: var(--text-lighter);
+        }
+
+        .contact-section .section-title::after {
+            background-color: var(--accent-cyan);
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 0.2rem rgba(100, 255, 218, 0.25);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            padding: 3rem 0 1rem;
+        }
+
+        .social-links a {
+            color: var(--text-light);
+            font-size: 1.5rem;
+            margin: 0 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-cyan);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-code"></i> Subdimensional
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="#home">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#process">Proceso</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#portfolio">Portafolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contacto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="filtro-proyecto.html">Evaluar Proyecto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+            <!-- Background Image -->
+            <div class="hero-bg-image"></div>
+            <div class="hero-overlay"></div>
+
+            <div class="container">
+                <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="hero-title">Software que crece</h1>
+                    <h2 class="hero-subtitle">Con tu visión</h2>
+                    <p class="hero-description">
+                        Transformamos ideas en soluciones digitales. Trabajamos con personas que tienen un proyecto,
+                        emprendimientos que inician y empresas que escalan. Tu necesidad define el alcance.
+                    </p>
+                    <a href="#contact" class="btn btn-primary-custom">Iniciar proyecto</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Nuestros Servicios</h2>
+                <p class="mt-4 text-muted">Soluciones completas para tu proyecto digital</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3 class="service-title">Desarrollo Web</h3>
+                        <p class="service-description">
+                            Aplicaciones web responsivas y escalables. Desde landing pages hasta
+                            sistemas complejos de gestión empresarial.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="service-title">Sistemas de Gestión</h3>
+                        <p class="service-description">
+                            CRM, ERP, POS y dashboards personalizados para el control total
+                            de tus operaciones y datos en tiempo real.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h3 class="service-title">Bases de Datos</h3>
+                        <p class="service-description">
+                            Diseño, optimización e implementación de bases de datos robustas
+                            y seguras para tu información crítica.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3 class="service-title">Mobile First</h3>
+                        <p class="service-description">
+                            Todas nuestras soluciones priorizan la experiencia móvil,
+                            asegurando accesibilidad desde cualquier dispositivo.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="service-title">Seguridad</h3>
+                        <p class="service-description">
+                            Implementación de mejores prácticas de seguridad desde el diseño,
+                            protegiendo tus datos y los de tus usuarios.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3 class="service-title">Soporte Continuo</h3>
+                        <p class="service-description">
+                            Mantenimiento y actualizaciones constantes para mantener tu
+                            sistema funcionando óptimamente.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="process-bg">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">¿Cómo trabajamos?</h2>
+                <p class="mt-4 text-muted">Metodología clara y transparente en cada etapa</p>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+
+                    <!-- Etapa 1: Acercamiento y Desarrollo -->
+                    <div class="text-center mb-4">
+                        <h3 style="color: var(--accent-cyan); font-size: 1.5rem; font-weight: 600;">
+                            <i class="fas fa-handshake me-2"></i>
+                            Etapa de acercamiento y desarrollo
+                        </h3>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <h4 class="step-title">Nos cuentas tu idea</h4>
+                        <p class="step-description">
+                            Nos reunimos contigo por videollamada, chat o presencial para conocer tu necesidad:
+                            ¿Qué quieres crear? ¿Para qué lo necesitas? ¿Qué problema quieres resolver?
+                            No importa si es una idea muy clara o apenas un concepto, te ayudamos a aterrizarla.
+                        </p>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <h4 class="step-title">Te hacemos algunas preguntas clave</h4>
+                        <p class="step-description">
+                            Con base en lo que nos cuentas, te preguntamos detalles que nos ayuden a definir
+                            qué funcionalidades necesitas, a quién va dirigido y qué procesos quieres automatizar.
+                            Esto puede llevar más de una reunión para visualizar la solución más efectiva.
+                        </p>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <h4 class="step-title">Te enviamos una propuesta</h4>
+                        <p class="step-description">
+                            Una vez que entendemos tu proyecto, te enviamos una cotización estimada con el
+                            alcance del trabajo, tiempo aproximado de entrega y, si lo deseas, distintas
+                            etapas para que el desarrollo sea más ágil y flexible.
+                        </p>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <h4 class="step-title">Manos al código</h4>
+                        <p class="step-description">
+                            Si estás de acuerdo, iniciamos el desarrollo. Te mantenemos al tanto del progreso,
+                            hacemos pruebas contigo y ajustamos lo necesario. Todo lo manejamos por videollamada,
+                            mensajes o herramientas colaborativas.
+                        </p>
+                    </div>
+
+                    <!-- Etapa 2: Entrega y Seguimiento -->
+                    <div class="text-center my-5">
+                        <h3 style="color: var(--accent-cyan); font-size: 1.5rem; font-weight: 600;">
+                            <i class="fas fa-rocket me-2"></i>
+                            Etapa de entrega y seguimiento
+                        </h3>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">5</div>
+                        <h4 class="step-title">Entregamos y probamos contigo</h4>
+                        <p class="step-description">
+                            Una vez que el desarrollo está listo, hacemos las pruebas finales juntos.
+                            Te mostramos cómo usar el sistema, validamos que todo funcione como esperas y
+                            aplicamos los últimos ajustes. El objetivo: que te sientas cómodo antes del lanzamiento.
+                        </p>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">6</div>
+                        <h4 class="step-title">Seguimiento y soporte</h4>
+                        <p class="step-description">
+                            Después de la entrega, seguimos a tu lado. Monitoreamos el funcionamiento,
+                            resolvemos dudas y damos mantenimiento si lo necesitas. Así aseguramos que tu
+                            proyecto siga creciendo contigo.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Values -->
+    <section id="values">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Nuestra Filosofía</h2>
+                <p class="mt-4 text-muted">Los valores que nos definen</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h5 class="value-title">Clean Code</h5>
+                        <p class="text-muted">Código limpio, mantenible y bien documentado</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h5 class="value-title">User-Centric</h5>
+                        <p class="text-muted">Diseño centrado en la experiencia del usuario</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h5 class="value-title">Performance</h5>
+                        <p class="text-muted">Optimización y velocidad en cada entrega</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h5 class="value-title">Transparencia</h5>
+                        <p class="text-muted">Comunicación clara y honesta siempre</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="process-bg">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Portafolio</h2>
+                <p class="mt-4 text-muted">Algunos de nuestros proyectos recientes</p>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 col-lg-4">
+                    <div class="portfolio-item">
+                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&h=600&fit=crop"
+                             alt="Sistema POS Restaurante"
+                             class="portfolio-image">
+                        <div class="portfolio-overlay">
+                            <h5 class="portfolio-title">Sistema POS Restaurante</h5>
+                            <p class="portfolio-description">
+                                Sistema punto de venta completo con gestión de mesas, pedidos y cocina en tiempo real.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="portfolio-item">
+                        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&h=600&fit=crop"
+                             alt="Dashboard Joyería"
+                             class="portfolio-image">
+                        <div class="portfolio-overlay">
+                            <h5 class="portfolio-title">Dashboard Joyería</h5>
+                            <p class="portfolio-description">
+                                Sistema de gestión de ventas, inventario y programa de lealtad para joyería.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="portfolio-item">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop"
+                             alt="CRM Cobranza"
+                             class="portfolio-image">
+                        <div class="portfolio-overlay">
+                            <h5 class="portfolio-title">CRM Cobranza</h5>
+                            <p class="portfolio-description">
+                                Sistema de gestión de cobranza con seguimiento de clientes y pagos programados.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <p class="text-muted">
+                    <i class="fas fa-info-circle"></i>
+                    Proyectos reales desarrollados. Imágenes disponibles próximamente.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials-bg">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Lo Que Dicen Nuestros Clientes</h2>
+                <p class="mt-4 text-muted">Testimonios reales de proyectos exitosos</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">
+                            "El sistema de gestión que desarrollaron superó nuestras expectativas.
+                            Lograron entender perfectamente nuestro negocio y entregaron una solución robusta."
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="author-image">JM</div>
+                            <div>
+                                <div class="author-name">Jorge Martínez</div>
+                                <div class="author-position">Dueño, Joyería Premium</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">
+                            "Profesionales, puntuales y muy técnicos. El proceso fue transparente desde
+                            el inicio y nos mantuvieron informados en cada etapa del proyecto."
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="author-image">AR</div>
+                            <div>
+                                <div class="author-name">Ana Rodríguez</div>
+                                <div class="author-position">Gerente, Restaurante Costa Verde</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">
+                            "La mejor decisión fue trabajar con Subdimensional. Nuestro sistema de cobranza
+                            ahora es eficiente y nos ha ahorrado incontables horas de trabajo manual."
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="author-image">CL</div>
+                            <div>
+                                <div class="author-name">Carlos López</div>
+                                <div class="author-position">Director Financiero</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Comencemos Tu Proyecto</h2>
+                <p class="mt-4">¿Tienes una idea? Hablemos y hagámosla realidad</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <form id="contactForm" class="needs-validation" novalidate>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="name" class="form-label text-light">Nombre completo</label>
+                                <input type="text" class="form-control" id="name" required>
+                                <div class="invalid-feedback text-light">Por favor ingresa tu nombre</div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="email" class="form-label text-light">Email</label>
+                                <input type="email" class="form-control" id="email" required>
+                                <div class="invalid-feedback text-light">Por favor ingresa un email válido</div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="phone" class="form-label text-light">Teléfono</label>
+                                <input type="tel" class="form-control" id="phone" required>
+                                <div class="invalid-feedback text-light">Por favor ingresa tu teléfono</div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="company" class="form-label text-light">Empresa</label>
+                                <input type="text" class="form-control" id="company">
+                            </div>
+
+                            <div class="col-12">
+                                <label for="service" class="form-label text-light">Servicio de interés</label>
+                                <select class="form-select" id="service" required>
+                                    <option value="">Selecciona una opción</option>
+                                    <option value="web">Desarrollo Web</option>
+                                    <option value="sistema">Sistema de Gestión</option>
+                                    <option value="database">Base de Datos</option>
+                                    <option value="consultoria">Consultoría</option>
+                                    <option value="otro">Otro</option>
+                                </select>
+                                <div class="invalid-feedback text-light">Por favor selecciona un servicio</div>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="message" class="form-label text-light">Cuéntanos sobre tu proyecto</label>
+                                <textarea class="form-control" id="message" rows="5" required></textarea>
+                                <div class="invalid-feedback text-light">Por favor describe tu proyecto</div>
+                            </div>
+
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary-custom w-100">
+                                    <i class="fas fa-paper-plane me-2"></i>
+                                    Enviar mensaje
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div id="formMessage" class="alert mt-3 d-none" role="alert"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h4 class="text-light mb-3">
+                        <i class="fas fa-code"></i> Subdimensional
+                    </h4>
+                    <p>
+                        Transformando ideas en soluciones digitales de alto impacto.
+                    </p>
+                </div>
+
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5 class="text-light mb-3">Contacto</h5>
+                    <p>
+                        <i class="fas fa-envelope me-2"></i>
+                        contacto@subdimensional.dev
+                    </p>
+                    <p>
+                        <i class="fas fa-phone me-2"></i>
+                        +52 (XXX) XXX-XXXX
+                    </p>
+                    <p>
+                        <i class="fas fa-map-marker-alt me-2"></i>
+                        México
+                    </p>
+                </div>
+
+                <div class="col-lg-4">
+                    <h5 class="text-light mb-3">Síguenos</h5>
+                    <div class="social-links">
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-4 bg-light">
+
+            <div class="text-center">
+                <p class="mb-0">
+                    &copy; 2025 Subdimensional. Todos los derechos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Contact Form Handler with validation
+        class ContactFormHandler {
+            constructor(formId) {
+                this.form = document.getElementById(formId);
+                this.messageDiv = document.getElementById('formMessage');
+                this.init();
+            }
+
+            init() {
+                if (this.form) {
+                    this.form.addEventListener('submit', (e) => this.handleSubmit(e));
+                }
+            }
+
+            handleSubmit(event) {
+                event.preventDefault();
+                event.stopPropagation();
+
+                if (!this.form.checkValidity()) {
+                    this.form.classList.add('was-validated');
+                    return;
+                }
+
+                this.sendForm();
+            }
+
+            sendForm() {
+                // Get form data
+                const formData = {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    company: document.getElementById('company').value,
+                    service: document.getElementById('service').value,
+                    message: document.getElementById('message').value
+                };
+
+                // Sanitize inputs (basic XSS prevention)
+                Object.keys(formData).forEach(key => {
+                    formData[key] = this.sanitizeInput(formData[key]);
+                });
+
+                // Here you would normally send to your backend
+                // For now, we'll just show a success message
+                console.log('Form data:', formData);
+
+                // Simulate API call
+                this.showMessage('success', 'Mensaje enviado con éxito. Te contactaremos pronto.');
+                this.form.reset();
+                this.form.classList.remove('was-validated');
+            }
+
+            sanitizeInput(str) {
+                const div = document.createElement('div');
+                div.textContent = str;
+                return div.innerHTML;
+            }
+
+            showMessage(type, text) {
+                this.messageDiv.className = `alert alert-${type === 'success' ? 'success' : 'danger'} mt-3`;
+                this.messageDiv.textContent = text;
+                this.messageDiv.classList.remove('d-none');
+
+                setTimeout(() => {
+                    this.messageDiv.classList.add('d-none');
+                }, 5000);
+            }
+        }
+
+        // Navbar scroll effect
+        class NavbarScrollHandler {
+            constructor() {
+                this.navbar = document.querySelector('.navbar');
+                this.init();
+            }
+
+            init() {
+                window.addEventListener('scroll', () => this.handleScroll());
+            }
+
+            handleScroll() {
+                if (window.scrollY > 50) {
+                    this.navbar.style.boxShadow = '0 4px 12px rgba(0,0,0,0.2)';
+                } else {
+                    this.navbar.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+                }
+            }
+        }
+
+        // Active nav link on scroll
+        class ActiveNavLinkHandler {
+            constructor() {
+                this.sections = document.querySelectorAll('section[id]');
+                this.init();
+            }
+
+            init() {
+                window.addEventListener('scroll', () => this.updateActiveLink());
+            }
+
+            updateActiveLink() {
+                const scrollY = window.pageYOffset;
+
+                this.sections.forEach(section => {
+                    const sectionHeight = section.offsetHeight;
+                    const sectionTop = section.offsetTop - 100;
+                    const sectionId = section.getAttribute('id');
+
+                    if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                        document.querySelectorAll('.nav-link').forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${sectionId}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }
+        }
+
+        // Initialize all handlers when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            new ContactFormHandler('contactForm');
+            new NavbarScrollHandler();
+            new ActiveNavLinkHandler();
+        });
+
+        // Smooth scroll for navbar links (fallback for older browsers)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+
+                    // Close mobile menu if open
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    if (navbarCollapse.classList.contains('show')) {
+                        bootstrap.Collapse.getInstance(navbarCollapse).hide();
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
